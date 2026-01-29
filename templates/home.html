@@ -38,7 +38,7 @@
 <div class="jumbotron p-3 p-md-5 text-white rounded bg-dark" style="background-image: url({{ blog.featured_image.url }});background-blend-mode: overlay;background-size:cover;">
     <div class="col-md-8 px-0">
       <h1 class="display-4 font-italic">{{ blog.title }}</h1>
-      <p class="lead my-3">{{ blog.short_description }}</p>
+      <p class="lead my-3">{{ blog.short_description | truncatewords:30 }}</p>
       <p class="lead mb-0"><a href="#" class="text-white font-weight-bold">Continue reading...</a></p>
     </div>
   </div>
@@ -55,7 +55,7 @@
         <div class="card-body">
           <h3>{{ blog.title }}</h3>
           <small class="mb-1 text-muted">{{blog.created_at | timesince}} ago | {{blog.author}}</small>
-          <p class="card-text">{{blog.short_description}}</p>
+          <p class="card-text">{{blog.short_description | truncatewords:30 }}</p>
         </div>
       </div>
     </div>
@@ -63,22 +63,20 @@
     {% endfor %}
   </div>
 
+  <!-- Recent Posts -->
+  <h3 class="mb-4 ">Recent Posts</h3>
   <main role="main" class="container p-0">
     <div class="row">
       <div class="col-md-8 blog-main">
-
-        <div class="blog-post">
-          <h2 class="blog-post-title">Sample blog post</h2>
-          <p class="blog-post-meta">January 1, 2014 by <a href="#">Mark</a></p>
-
-          <p>This blog post shows a few different types of content that's supported and styled with Bootstrap. Basic typography, images, and code are all supported.</p>
-         
-          <p>Cum sociis natoque penatibus et magnis <a href="#">dis parturient montes</a>, nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus sit amet fermentum.</p>
-         
-          
-        </div>
-        <!-- /.blog-post -->
-
+        {% for blog in recent_blogs %}
+        <div class="card border-0" >
+        <div class="card-body">
+          <h3>{{ blog.title }}</h3>
+          <small class="mb-1 text-muted">{{blog.created_at | timesince}} ago | {{blog.author}}</small>
+          <p class="card-text">{{blog.short_description | truncatewords:30 }}</p>
+      </div>
+      </div>
+        {% endfor %}
       </div>
       <!-- /.blog-main -->
 
