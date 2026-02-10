@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+   <!-- left sidebar -->
+   {% include "dashboard/sidebar.html" %}
+    <!-- right sidebar -->
+    <div class="col-md-9">
+        <span class="d-block mb-3 ">Logged in as <b> {{user}}</b></span>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-header">All Categories</div>
+                    <div class="card-body">
+                        <h3 class="card-title mb-0">{{ category_count }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-header">All Posts</div>
+                    <div class="card-body">
+                        <h3 class="card-title mb-0">{{ post_count }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

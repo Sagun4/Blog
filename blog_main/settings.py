@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'miscellaneous',
     'crispy_forms',
     'crispy_bootstrap4',
+    'Dashboard',
 
 ]
 
