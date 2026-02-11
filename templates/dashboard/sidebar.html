@@ -1,6 +1,9 @@
  <div class="col-md-3">
         <div class="list-group">
             <a href="{% url 'dashboard' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'dashboard' %} bg-warning{% endif %}">Dashboard</a>
+            {% if perms.auth.view_user %}
+            <a href="{% url 'users' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'users' %} bg-warning{% endif %}">Users</a>
+            {% endif %}
             <a href="{% url 'categories' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'categories' %} bg-warning{% endif %}">Categories</a>
             <a href="{% url 'posts' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'posts' %} bg-warning{% endif %}">Posts</a>
             <a href="#" class="list-group-item list-group-item-action">Logout</a>
