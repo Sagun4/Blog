@@ -22,6 +22,38 @@
                 <section class="mb-5">
                     <p class="fs-5 mb-4">{{ single_blog.short_description }}</p>
                     <p class="fs-5 mb-4">{{ single_blog.blog_body }}</p>
+                    <!-- Comments Section -->
+                   
+                    <h4 class="font-italic">Leave a Comment</h4>
+                    <br>
+                    <div class="form-group">
+                        {% if user.is_authenticated %}
+                        <form  method="post">
+                            {% csrf_token %}
+                            <textarea name="comment_body" class="form-control mb-2" rows="3" placeholder="Enter your comment here..."></textarea>
+                            <button type="submit" class="btn btn-dark">Submit Comment</button>
+                        </form>
+                        {% else %}
+                        <p>Please <a href="{% url 'login' %}">login</a> to leave a comment.</p>
+                        {% endif %}
+                    </div>
+                    <h4 class="font-italic">Comments ({{ comment_count }})</h4>
+                    {% if comments %}
+                    {% for comment in comments %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                             <p>{{ comment.comment_body }}</p>
+                        <span>
+                            <small class="text-muted">By {{ comment.user }} | {{ comment.created_at|timesince }} ago</small>
+                        </span>     
+                            
+                        </div>
+                    </div>    
+                    {% endfor %}
+                    {% else %}
+                    <p>No comments yet.</p>
+                    {% endif %}
+                    
                     </section>
             </article>
         </div>
