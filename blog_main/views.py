@@ -9,7 +9,7 @@ from django.contrib import auth
 
 def home(request):
     categories = Category.objects.all()
-    featured_blogs = Blog.objects.filter(is_featured=True, status='published').order_by('updated_at')
+    featured_blogs = Blog.objects.filter(is_featured=True, status='published').order_by('-updated_at')
     recent_blogs = Blog.objects.filter(is_featured=False, status='published').order_by('-updated_at')
     
 
