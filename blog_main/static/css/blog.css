@@ -1,7 +1,24 @@
 /* stylelint-disable selector-list-comma-newline-after */
 
+/* Make media responsive by default */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
 .blog-header {
   border-bottom: 1px solid #e5e5e5;
+}
+
+.blog-header .input-group .btn {
+  white-space: nowrap;
+}
+
+.blog-header .header-search .form-control,
+.blog-header .header-search .btn {
+  border-radius: .2rem !important;
 }
 
 .blog-header-logo {
@@ -9,7 +26,45 @@
   font-size: 2.25rem;
 }
 
+@media (max-width: 767.98px) {
+  .blog-header-logo {
+    font-size: 1.75rem;
+  }
+
+  .blog-header .input-group {
+    width: 100%;
+  }
+}
+
 .blog-header-logo:hover {
+  text-decoration: none;
+}
+
+/* Category scroller */
+.nav-scroller {
+  position: relative;
+  z-index: 2;
+  height: 2.75rem;
+  overflow-y: hidden;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.nav-scroller .nav {
+  flex-wrap: nowrap;
+  padding-bottom: 1rem;
+  margin-top: -1px;
+  overflow-x: auto;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-scroller .nav a {
+  font-size: 0.95rem;
+}
+
+.nav-scroller .nav a:hover {
+  color: #343a40;
   text-decoration: none;
 }
 
@@ -64,6 +119,51 @@ h1, h2, h3, h4, h5, h6 {
   text-align: center;
   background-color: #f9f9f9;
   border-top: .05rem solid #e5e5e5;
+}
+
+.blog-footer a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.blog-footer a:hover {
+  color: #343a40;
+  text-decoration: none;
+}
+
+/* Bootstrap "warning" overrides (button-friendly amber) */
+:root {
+  --warning-amber: #ffc107;
+  --warning-amber-hover: #e0a800;
+}
+
+.btn-warning,
+.bg-warning,
+.badge-warning,
+.badge.bg-warning,
+.alert-warning {
+  background-color: var(--warning-amber) !important;
+  border-color: var(--warning-amber) !important;
+  color: #212529 !important;
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning.active,
+.show > .btn-warning.dropdown-toggle {
+  background-color: var(--warning-amber-hover) !important;
+  border-color: var(--warning-amber-hover) !important;
+  color: #212529 !important;
+}
+
+.text-warning {
+  color: #d39e00 !important;
+}
+
+/* Section headers (e.g., Featured Posts) */
+.section-title {
+  color: #d39e00;
 }
 .blog-footer p:last-child {
   margin-bottom: 0;

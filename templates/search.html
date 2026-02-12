@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h3 class="mb-4 ">Search Results for "{{ keyword }}"</h3>
+<h3 class="mb-4 section-title">Search Results for "{{ keyword }}"</h3>
   <div class="row mb-2">
     {% if blogs %}
     {% for blog in blogs %}
@@ -20,6 +20,4 @@
   {% else %}
   <p>No results found for "{{ keyword }}".</p>
   {% endif %}
-
-</div>
 {% endblock %}

@@ -3,7 +3,7 @@
 
 
 <!-- Featured Posts -->
- <h3 class="mb-4 ">Category - {{ category }}</h3>
+ <h3 class="mb-4 section-title">Category - {{ category }}</h3>
   <div class="row mb-2">
     {% if posts %}
     {% for post in posts %}
@@ -22,6 +22,4 @@
   {% else %}
   <p>No posts available in this category.</p>
   {% endif %}
-
-</div>
 {% endblock %}

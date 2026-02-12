@@ -32,7 +32,15 @@ def blogs(request, slug):
     return render(request, 'blogs.html', context)
 
 def search(request):
-    keyword = request.GET.get('keyword')
-    blogs = Blog.objects.filter(Q(title__icontains=keyword) | Q(blog_body__icontains=keyword) | Q(short_description__icontains=keyword), status='published')
+    keyword = (request.GET.get('keyword') or '').strip()
+    if not keyword:
+        blogs = Blog.objects.none()
+    else:
+        blogs = Blog.objects.filter(
+            Q(title__icontains=keyword)
+            | Q(blog_body__icontains=keyword)
+            | Q(short_description__icontains=keyword),
+            status='published',
+        )
     context = {'blogs': blogs, 'keyword': keyword}
     return render(request, 'search.html', context)
