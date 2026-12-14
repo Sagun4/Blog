@@ -5,8 +5,11 @@
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-4-7952B3?logo=bootstrap&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-PythonAnywhere-2F9E44?logo=python&logoColor=white)](https://saaagun.pythonanywhere.com/)
 
 A full-stack Django blog web application built by **Sagun Paudel**, featuring public article browsing, category filtering, keyword search, authenticated commenting, a custom management dashboard, and Django Admin integration.
+
+**Live Site:** [saaagun.pythonanywhere.com](https://saaagun.pythonanywhere.com/)
 
 ---
 
